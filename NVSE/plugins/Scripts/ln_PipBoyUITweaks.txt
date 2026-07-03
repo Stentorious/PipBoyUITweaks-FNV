@@ -43,29 +43,7 @@ Goo1.AuxVarSetFlt "*PipTweaks_Init" 1
 
 ; On game restart
 ; Check for requirements
-if eval GetNVSEVersionFull < 6.40
-	MessageBoxEx "Pip-Boy UI Tweaks missing requirement!%rInstall xNVSE 6.4.0+."
-	return
-endif
-if GetPluginVersion "JohnnyGuitarNVSE" < 508
-	MessageBoxEx "Pip-Boy UI Tweaks missing requirement!%rInstall latest JohnnyGuitar NVSE plugin."
-	return
-endif
-if GetPluginVersion "ShowOffNVSE Plugin" < 182
-	MessageBoxEx "Pip-Boy UI Tweaks missing requirement!%rInstall latest ShowOff NVSE plugin."
-	return
-endif
-if GetPluginVersion "UI Organizer Plugin" < 230
-	MessageBoxEx "Pip-Boy UI Tweaks missing requirement!%rInstall latest User Interface Organizer plugin."
-	return
-endif
-if GetPluginVersion "lStewieAl's Tweaks" < 960
-	MessageBoxEx "Pip-Boy UI Tweaks missing requirement!%rInstall latest lStewieAl's Tweaks."
-	return
-endif
-if eval GetPluginVersion "yUI" >= 140 && FileExists "menus\ySI\ySI.xml"
-	Goo1.AuxVarSetFlt "*_ySI-SortingIcons" 1
-endif
+Goo1.AuxVarSetFlt "*_ySI-SortingIcons" (eval GetPluginVersion "yUI" >= 140 && FileExists "menus\ySI\ySI.xml")
 
 ; Check for mod updates
 if eval FileExists "NVSE\Plugins\Scripts\ln_ItemCards.txt" && FileExists "Menus\Prefabs\Stentorious\ItemCards\Main.xml" == 0

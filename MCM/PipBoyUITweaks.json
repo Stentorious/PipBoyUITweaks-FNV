@@ -6,7 +6,12 @@
 	"minMCMVersion": 1.00,
 	"minModVersion": 1.00,
 	"requirements": [
-		{ "type": "file", "file": "NVSE/plugins/scripts/ln_PipBoyUITweaks.txt" }
+		{ "type": "file", "file": "NVSE/plugins/scripts/ln_PipBoyUITweaks.txt" },
+		{ "type": "nvse", "version": 6.48, "notify": 1 },
+		{ "type": "dll", "file": "JohnnyGuitarNVSE", "version": 528, "notify": 1 },
+		{ "type": "dll", "file": "ShowOffNVSE Plugin", "version": 184, "notify": 1 },
+		{ "type": "dll", "file": "UI Organizer Plugin", "version": 230, "notify": 1 },
+		{ "type": "dll", "file": "lStewieAl's Tweaks", "version": 960, "notify": 1 }
 	],
 	"submenus": {
 		"1": {

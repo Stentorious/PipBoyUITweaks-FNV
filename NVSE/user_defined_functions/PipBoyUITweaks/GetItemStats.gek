@@ -10,6 +10,8 @@ float fEyesWg
 float fEyesVal
 float fHeadWg
 float fHeadVal
+float fModLightThreshold
+float fModLightModifier
 ref rItem
 array_var aEquippedItems
 
@@ -54,15 +56,17 @@ begin Function {}
 	endif
 
 	; "Modify Light Items" perk modifier
+	fModLightThreshold = GetNumericGameSetting "fPackRatThreshold"
+	fModLightModifier = GetNumericGameSetting "fPackRatModifier"
 	if eval Player.GetPerkModifier 55 0
-		if eval fBodyWg <= 2
-			fBodyWg /= 2
+		if eval fBodyWg <= fModLightThreshold
+			fBodyWg *= fModLightModifier
 		endif
-		if eval fEyesWg <= 2
-			fEyesWg /= 2
+		if eval fEyesWg <= fModLightThreshold
+			fEyesWg *= fModLightModifier
 		endif
-		if eval fHeadWg <= 2
-			fHeadWg /= 2
+		if eval fHeadWg <= fModLightThreshold
+			fHeadWg *= fModLightModifier
 		endif
 	endif
 

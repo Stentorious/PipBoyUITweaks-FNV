@@ -137,8 +137,8 @@ begin Function {iMenuID}
 		endif
 
 		; "Modify Light Items" perk modifier
-		if eval fWeapWg <= 2 && Player.GetPerkModifier 55 0
-			fWeapWg /= 2
+		if eval fWeapWg <= (GetNumericGameSetting "fPackRatThreshold") && Player.GetPerkModifier 55 0
+			fWeapWg *= (GetNumericGameSetting "fPackRatModifier")
 		endif
 
 		SetUIFloatAlt "ItemModMenu\GLOW_BRANCH\IMM_MainRect\IMM_ModCompare\WeightInfo\CI_ValueText\systemcolor" iSystemcolor

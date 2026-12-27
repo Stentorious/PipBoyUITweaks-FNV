@@ -71,8 +71,8 @@ begin Function {}
 		fWeapWg = Player.GetPerkModifier 73 fWeapWg
 	endif
 	; "Modify Light Items" perk modifier
-	if eval fWeapWg <= 2 && Player.GetPerkModifier 55 0
-		fWeapWg /= 2
+	if eval fWeapWg <= (GetNumericGameSetting "fPackRatThreshold") && Player.GetPerkModifier 55 0
+		fWeapWg *= (GetNumericGameSetting "fPackRatModifier")
 	endif
 	; "bWeightlessItems" lStewieAl Tweak
 	if eval Goo1.AuxVarGetFlt "*_Tweaks:bWeightlessItems" 0 == 1
